@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Wild mountain zira">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#31491f"/>
+      <stop offset="1" stop-color="#120f0a"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="48%" r="55%">
+      <stop offset="0" stop-color="#dba85b"/>
+      <stop offset="1" stop-color="#6e4421"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="320" cy="250" r="158" fill="#1b2e23"/>
+  <circle cx="320" cy="250" r="128" fill="url(#plate)"/>
+  <g fill="#35200f" opacity=".86">
+    <ellipse cx="244" cy="210" rx="10" ry="42" transform="rotate(62 244 210)"/>
+    <ellipse cx="300" cy="260" rx="9" ry="45" transform="rotate(84 300 260)"/>
+    <ellipse cx="384" cy="226" rx="9" ry="40" transform="rotate(116 384 226)"/>
+    <ellipse cx="354" cy="310" rx="8" ry="42" transform="rotate(72 354 310)"/>
+    <ellipse cx="278" cy="320" rx="8" ry="38" transform="rotate(109 278 320)"/>
+    <ellipse cx="410" cy="282" rx="7" ry="35" transform="rotate(88 410 282)"/>
+  </g>
+  <g fill="#563719" opacity=".7">
+    <ellipse cx="218" cy="288" rx="6" ry="28" transform="rotate(72 218 288)"/>
+    <ellipse cx="335" cy="190" rx="6" ry="31" transform="rotate(103 335 190)"/>
+    <ellipse cx="440" cy="210" rx="6" ry="30" transform="rotate(64 440 210)"/>
+  </g>
+  <path d="M120 400c96-24 240-20 400 0" fill="none" stroke="#d7b46f" stroke-width="3" opacity=".35"/>
+</svg>

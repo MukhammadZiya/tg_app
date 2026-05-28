@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Kiyik-oti mountain mint">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#123a2b"/>
+      <stop offset="1" stop-color="#0d1410"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <path d="M118 365c102-39 212-54 404-23" fill="none" stroke="#d6a84d" stroke-width="5" opacity=".3"/>
+  <g stroke="#9bb061" stroke-linecap="round" stroke-width="9">
+    <path d="M310 365c-5-75 0-151 24-231"/>
+    <path d="M268 354c-19-54-24-102-9-145"/>
+    <path d="M365 352c22-58 33-112 24-163"/>
+  </g>
+  <g fill="#86a95a">
+    <ellipse cx="280" cy="238" rx="30" ry="17" transform="rotate(-34 280 238)"/>
+    <ellipse cx="345" cy="214" rx="34" ry="18" transform="rotate(33 345 214)"/>
+    <ellipse cx="263" cy="292" rx="34" ry="18" transform="rotate(-26 263 292)"/>
+    <ellipse cx="368" cy="279" rx="38" ry="19" transform="rotate(25 368 279)"/>
+    <ellipse cx="333" cy="162" rx="28" ry="15" transform="rotate(22 333 162)"/>
+    <ellipse cx="390" cy="222" rx="30" ry="16" transform="rotate(38 390 222)"/>
+  </g>
+  <g fill="#d6b266" opacity=".8">
+    <circle cx="323" cy="138" r="9"/>
+    <circle cx="335" cy="121" r="7"/>
+    <circle cx="346" cy="146" r="6"/>
+  </g>
+</svg>
