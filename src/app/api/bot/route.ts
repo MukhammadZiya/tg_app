@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 type TelegramUpdate = {
   message?: {
+    text?: string;
     chat?: {
       id?: number;
     };
@@ -37,6 +38,20 @@ type OrderPayload = {
   currency?: string;
 };
 
+type SendMessageOptions = {
+  replyMarkup?: {
+    inline_keyboard: Array<
+      Array<{
+        text: string;
+        web_app?: {
+          url: string;
+        };
+        url?: string;
+      }>
+    >;
+  };
+};
+
 function escapeHtml(value: unknown) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -50,6 +65,32 @@ function formatKRW(value: number) {
     currency: "KRW",
     maximumFractionDigits: 0
   }).format(value);
+}
+
+function getBaseUrl(request: NextRequest) {
+  const explicitUrl = process.env.NEXT_PUBLIC_WEBAPP_URL || process.env.WEBAPP_URL;
+
+  if (explicitUrl) {
+    return explicitUrl.startsWith("http") ? explicitUrl : `https://${explicitUrl}`;
+  }
+
+  if (request.nextUrl.origin) {
+    return request.nextUrl.origin;
+  }
+
+  const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+
+  return vercelUrl?.startsWith("http") ? vercelUrl : `https://${vercelUrl}`;
+}
+
+function buildStartMessage() {
+  return [
+    "<b>VegukGangs</b>",
+    "",
+    "Assalomu alaykum! Uzbek dorivor giyohlar va ziravorlar katalogini ochish uchun pastdagi tugmani bosing.",
+    "",
+    "Buyurtma Telegram ichida rasmiylashtiriladi, keyin to'lov chekini shu chatga yuborasiz."
+  ].join("\n");
 }
 
 function buildReceipt(order: OrderPayload) {
@@ -97,7 +138,7 @@ function isValidOrder(order: OrderPayload) {
   );
 }
 
-async function sendTelegramMessage(chatId: number, text: string) {
+async function sendTelegramMessage(chatId: number, text: string, options: SendMessageOptions = {}) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
 
   if (!token) {
@@ -113,7 +154,8 @@ async function sendTelegramMessage(chatId: number, text: string) {
       chat_id: chatId,
       text,
       parse_mode: "HTML",
-      disable_web_page_preview: true
+      disable_web_page_preview: true,
+      ...(options.replyMarkup ? { reply_markup: options.replyMarkup } : {})
     })
   });
 
@@ -127,10 +169,32 @@ export async function POST(request: NextRequest) {
   try {
     const update = (await request.json()) as TelegramUpdate;
     const chatId = update.message?.chat?.id;
+    const messageText = update.message?.text?.trim();
     const rawData = update.message?.web_app_data?.data;
 
-    if (!chatId || !rawData) {
+    if (!chatId) {
       return NextResponse.json({ ok: true, ignored: true });
+    }
+
+    if (!rawData) {
+      const appUrl = getBaseUrl(request);
+
+      await sendTelegramMessage(chatId, buildStartMessage(), {
+        replyMarkup: {
+          inline_keyboard: [
+            [
+              {
+                text: messageText === "/start" ? "VegukGangs katalogini ochish" : "Mini Appni ochish",
+                web_app: {
+                  url: appUrl
+                }
+              }
+            ]
+          ]
+        }
+      });
+
+      return NextResponse.json({ ok: true, launched: true, appUrl });
     }
 
     let order: OrderPayload;
@@ -157,5 +221,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET() {
-  return NextResponse.json({ ok: true, service: "VegukGangs Telegram bot webhook" });
+  return NextResponse.json({
+    ok: true,
+    service: "VegukGangs Telegram bot webhook",
+    expects: "POST updates from Telegram at /api/bot"
+  });
 }
